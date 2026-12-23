@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://74q4r4kiigp4"]
+
+[ext_resource type="Script" uid="uid://c8lrph48nyjpa" path="res://scripts/cameraMovement.gd" id="1_uwrxv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uwrxv"]
+
+[node name="game" type="Node3D" unique_id=462781553]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=412592251]
+script = ExtResource("1_uwrxv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=643761150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.944038)
+mesh = SubResource("BoxMesh_uwrxv")
