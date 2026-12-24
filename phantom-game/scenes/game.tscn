@@ -1,14 +1,61 @@
 [gd_scene format=3 uid="uid://74q4r4kiigp4"]
 
+[ext_resource type="Texture2D" uid="uid://dfjbnvy6ceau5" path="res://skybox/test2 - Copy.png" id="1_u5sy4"]
 [ext_resource type="Script" uid="uid://c8lrph48nyjpa" path="res://scripts/cameraMovement.gd" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://bl65imcw47i1b" path="res://models/table/round_wooden_table_01_4k.glb" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://b6rwipc58p12c" path="res://models/playingCards/clubs/club_6.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://4wwtwhwvxmg6" path="res://models/playingCards/hearts/heart_jack.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://dil5po3ijvbv2" path="res://models/playingCards/stack/cartStack.glb" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://bh0pfm7pcabrb" path="res://models/crt/Television_01_4k.glb" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://bsbebndu5p3sd" path="res://scripts/misc/test.gd" id="8_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://ygl4yjvglsho" path="res://sprites/crt faces/face.png" id="8_gee14"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_uwrxv"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_p57ef"]
+panorama = ExtResource("1_u5sy4")
+
+[sub_resource type="Sky" id="Sky_lnu2h"]
+sky_material = SubResource("PanoramaSkyMaterial_p57ef")
+
+[sub_resource type="Environment" id="Environment_lbhrr"]
+background_mode = 2
+sky = SubResource("Sky_lnu2h")
+sky_rotation = Vector3(0, -1.5707964, 0)
 
 [node name="game" type="Node3D" unique_id=462781553]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1489551361]
+environment = SubResource("Environment_lbhrr")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=412592251]
+transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0, -0.39410955)
 script = ExtResource("1_uwrxv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=643761150]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.944038)
-mesh = SubResource("BoxMesh_uwrxv")
+[node name="table" parent="." unique_id=1371838372 instance=ExtResource("2_yqjtg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3366134, -1.2386973)
+
+[node name="Club_6" parent="." unique_id=957578224 instance=ExtResource("3_lnu2h")]
+transform = Transform3D(0.993448, 0, -0.114284664, 0, 1, 0, 0.114284664, 0, 0.993448, -0.029535417, -0.33145392, -0.6970057)
+
+[node name="Heart_Jack" parent="." unique_id=1392314570 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(0.9996517, 0, 0.026391575, 0, 1, 0, -0.026391575, 0, 0.9996517, 0.04169969, -0.33145392, -0.6992611)
+
+[node name="cartStack" parent="." unique_id=2075858573 instance=ExtResource("5_iywne")]
+transform = Transform3D(-0.2307521, 0, -0.97301275, 0, 1, 0, 0.97301275, 0, -0.2307521, 0.106899254, -0.327, -1.1851938)
+
+[node name="Television_01_4k" parent="." unique_id=1038108766 instance=ExtResource("6_p57ef")]
+transform = Transform3D(0.85000014, 0, 0, 0, 0.85000014, 0, 0, 0, 0.85000014, -0.023195408, -0.3337291, -1.684196)
+script = ExtResource("8_0tnpc")
+
+[node name="Sprite3D" type="Sprite3D" parent="Television_01_4k" unique_id=2021373718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06375164, 0.2599525, 0.19400012)
+visible = false
+pixel_size = 0.0006
+texture = ExtResource("8_gee14")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Television_01_4k" unique_id=753411480]
+transform = Transform3D(1.1764704, 0, 0, 0, -0.45919523, 1.0831538, 0, -1.0831538, -0.45919523, 0, 0.66746676, 0.3713305)
+visible = false
+light_color = Color(0, 0.63529414, 0.9098039, 1)
+light_energy = 7.195
+area_range = 0.85
+area_size = Vector2(0.67125666, 1.9960923)
