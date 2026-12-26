@@ -11,3 +11,5 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		$Sprite3D.visible = true
 		$AreaLight3D.visible = true
+		$SpotLight3D.visible = true
+  
