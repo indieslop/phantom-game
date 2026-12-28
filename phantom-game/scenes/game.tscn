@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dil5po3ijvbv2" path="res://models/playingCards/stack/cartStack.glb" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://behj117bi55re" path="res://models/crt/Television_01_4kATNENNAUP.glb" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://bsbebndu5p3sd" path="res://scripts/misc/test.gd" id="8_0tnpc"]
+[ext_resource type="Script" uid="uid://cjh5fv3duocl3" path="res://scripts/game_manager.gd" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://dd0lsalhjf82g" path="res://scenes/face.tscn" id="9_0tnpc"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_p57ef"]
@@ -46,22 +47,63 @@ size = Vector2i(320, 240)
 
 [node name="face" parent="Television_01_4kATNENNAUP/SubViewport" unique_id=1032471226 instance=ExtResource("9_0tnpc")]
 
-[node name="Sprite3D" type="Sprite3D" parent="Television_01_4kATNENNAUP" unique_id=2021373718]
+[node name="face" type="Sprite3D" parent="Television_01_4kATNENNAUP" unique_id=2021373718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06375164, 0.2599525, 0.19400012)
 pixel_size = 0.0012
 texture = SubResource("ViewportTexture_u5sy4")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="Television_01_4kATNENNAUP" unique_id=753411480]
-transform = Transform3D(1.1764704, 0, 0, 0, -0.45919523, 1.0831538, 0, -1.0831538, -0.45919523, -0.06883712, 1.1220748, 1.5280317)
+transform = Transform3D(1, 0, 0, 0, -0.390316, 0.92068094, 0, -0.92068094, -0.390316, -0.06883712, 1.1220748, 1.5280317)
 light_color = Color(1, 0, 0, 1)
 light_energy = 7.195
 area_range = 0.85
 area_size = Vector2(0.5262076, 2.8783174)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Television_01_4kATNENNAUP" unique_id=1914911163]
-transform = Transform3D(-1.1764704, 0, 1.776421e-07, 0, 1.1764704, 0, -1.776421e-07, 0, -1.1764704, 0, 0.216651, 0.033445)
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0.216651, 0.033445)
 light_color = Color(1, 0, 0, 1)
 light_energy = 4.077
 spot_angle = 90.0
 
 [node name="GAME MANAGER" type="Node" parent="." unique_id=326428524]
+script = ExtResource("8_gee14")
+
+[node name="cheats" type="Node2D" parent="." unique_id=1346829834]
+
+[node name="selfCards" type="Label" parent="cheats" unique_id=606691457]
+offset_top = 85.0
+offset_right = 102.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 32
+text = "list o' cards"
+
+[node name="selfTotal" type="Label" parent="cheats" unique_id=538571374]
+offset_top = 19.0
+offset_right = 102.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "self total = 0"
+
+[node name="dealerCards" type="Label" parent="cheats" unique_id=1060914934]
+offset_left = 730.0
+offset_top = 85.0
+offset_right = 904.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 32
+text = "list o' cards"
+
+[node name="dealerTotal" type="Label" parent="cheats" unique_id=1969555425]
+offset_left = 730.0
+offset_top = 19.0
+offset_right = 856.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "dealer total = 0"
+
+[node name="winner" type="Label" parent="cheats" unique_id=1886150280]
+offset_left = 1155.0
+offset_top = 19.0
+offset_right = 1388.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "winner = "

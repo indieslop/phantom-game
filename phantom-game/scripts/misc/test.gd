@@ -7,9 +7,9 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
-		$Sprite3D.visible = true
+		$face.visible = true
 		$AreaLight3D.visible = true
 		$SpotLight3D.visible = true
   
