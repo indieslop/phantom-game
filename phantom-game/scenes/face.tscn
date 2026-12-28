@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://dd0lsalhjf82g"]
 
 [ext_resource type="Texture2D" uid="uid://blpsqkwbh3riy" path="res://sprites/crt faces/pissed.png" id="1_3alo4"]
+[ext_resource type="Texture2D" uid="uid://b5qrdyt2sjq5q" path="res://sprites/crt faces/dreamworks.png" id="1_lxkqd"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3alo4"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lxkqd")
+}],
+"loop": 1,
+"name": &"dreamworks",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_3alo4")
@@ -19,4 +28,4 @@ animations = [{
 texture_filter = 1
 position = Vector2(160, 120)
 sprite_frames = SubResource("SpriteFrames_3alo4")
-animation = &"pissed"
+animation = &"dreamworks"

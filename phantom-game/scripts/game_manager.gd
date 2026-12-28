@@ -53,6 +53,7 @@ var allCards = {"Ace of Clubs": 1, # 1 or 11
 				"Queen of Spades": 10,
 				"King of Spades": 10}
  
+
 var availableCards = []
 
 var playerCards = []
@@ -66,6 +67,9 @@ var dealerTotal = 0
 var standable = true
 
 var ended = true
+
+var playerWins = 0
+var dealerWins = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -98,6 +102,9 @@ func _physics_process(delta: float) -> void:
 	$"../cheats/dealerCards".text = ""
 	for card in dealerCards:
 		$"../cheats/dealerCards".text += card + ", Value = " + str(allCards[card]) + "\n" # \n sets up the new line for the next card
+	
+	$"../cheats/wins".text = "wins:" + "\nplayer wins = " + str(playerWins) + "\ndealer wins = " + str(dealerWins) + "\ndifference = " + str(dealerWins - playerWins)
+	
 	
 func start():
 	standable = true
@@ -142,17 +149,22 @@ func stand():
 func finish():
 	if playerTotal > 21 and dealerTotal > 21:
 		$"../cheats/winner".text = "winner = dealer"
+		dealerWins += 1
 	elif playerTotal == 21 and dealerTotal == 21:
 		$"../cheats/winner".text = "winner = draw"
 	elif playerTotal > 21 and dealerTotal <= 21:
 		$"../cheats/winner".text = "winner = dealer"
+		dealerWins += 1
 	elif playerTotal <= 21 and dealerTotal > 21:
 		$"../cheats/winner".text = "winner = player"
+		playerWins += 1
 	elif playerTotal <= 21 and dealerTotal <= 21:
 		if playerTotal > dealerTotal:
 			$"../cheats/winner".text = "winner = player"
+			playerWins += 1
 		elif dealerTotal > playerTotal:
 			$"../cheats/winner".text = "winner = dealer"
+			dealerWins += 1
 		else:
 			$"../cheats/winner".text = "winner = draw"
 	ended = true

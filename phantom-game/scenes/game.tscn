@@ -107,3 +107,12 @@ offset_right = 1388.0
 offset_bottom = 64.0
 theme_override_font_sizes/font_size = 32
 text = "winner = "
+
+[node name="wins" type="Label" parent="cheats" unique_id=494683252]
+offset_left = 1601.0
+offset_top = 19.0
+offset_right = 1834.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "wins:
+"
