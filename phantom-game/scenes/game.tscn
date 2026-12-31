@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://c8lrph48nyjpa" path="res://scripts/cameraMovement.gd" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://bl65imcw47i1b" path="res://models/table/round_wooden_table_01_4k.glb" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://dil5po3ijvbv2" path="res://models/playingCards/stack/cartStack.glb" id="5_iywne"]
-[ext_resource type="PackedScene" uid="uid://behj117bi55re" path="res://models/crt/Television_01_4kATNENNAUP.glb" id="6_p57ef"]
-[ext_resource type="Script" uid="uid://bsbebndu5p3sd" path="res://scripts/misc/test.gd" id="8_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dplqmtjfn64yc" path="res://models/PC/Sketchfab_2023_05_26_10_56_32.glb" id="8_0tnpc"]
 [ext_resource type="Script" uid="uid://cjh5fv3duocl3" path="res://scripts/game_manager.gd" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://dd0lsalhjf82g" path="res://scenes/face.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dpsvo35qnbrla" path="res://models/monitor/Monitor.glb" id="9_vtaks"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_p57ef"]
 panorama = ExtResource("1_u5sy4")
@@ -21,7 +21,7 @@ sky = SubResource("Sky_lnu2h")
 sky_rotation = Vector3(0, -1.5707964, 0)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_u5sy4"]
-viewport_path = NodePath("Television_01_4kATNENNAUP/SubViewport")
+viewport_path = NodePath("Monitor/SubViewport")
 
 [node name="game" type="Node3D" unique_id=462781553]
 
@@ -36,34 +36,33 @@ script = ExtResource("1_uwrxv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3366134, -1.2386973)
 
 [node name="cartStack" parent="." unique_id=2075858573 instance=ExtResource("5_iywne")]
-transform = Transform3D(-0.2307521, 0, -0.97301275, 0, 1, 0, 0.97301275, 0, -0.2307521, 0.2661727, -0.32699993, -1.2798716)
+transform = Transform3D(-0.2307521, 0, -0.97301275, 0, 1, 0, 0.97301275, 0, -0.2307521, 0.2661727, -0.32699993, -1.213066)
 
-[node name="Television_01_4kATNENNAUP" parent="." unique_id=316158865 instance=ExtResource("6_p57ef")]
-transform = Transform3D(0.85000014, 0, 0, 0, 0.85000014, 0, 0, 0, 0.85000014, -0.023195408, -0.3337291, -1.684196)
-script = ExtResource("8_0tnpc")
+[node name="Monitor" parent="." unique_id=874603270 instance=ExtResource("9_vtaks")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.334, -1.6781285)
 
-[node name="SubViewport" type="SubViewport" parent="Television_01_4kATNENNAUP" unique_id=1406948218]
+[node name="SubViewport" type="SubViewport" parent="Monitor" unique_id=1406948218]
 size = Vector2i(320, 240)
 
-[node name="face" parent="Television_01_4kATNENNAUP/SubViewport" unique_id=1032471226 instance=ExtResource("9_0tnpc")]
+[node name="face" parent="Monitor/SubViewport" unique_id=1032471226 instance=ExtResource("9_0tnpc")]
 
-[node name="face" type="Sprite3D" parent="Television_01_4kATNENNAUP" unique_id=2021373718]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06375164, 0.2599525, 0.19400012)
+[node name="face" type="Sprite3D" parent="Monitor" unique_id=2021373718]
+transform = Transform3D(1.575, 0, 0, 0, 1.17, 0, 0, 0, 1, 0, 0.261, 0.038)
 pixel_size = 0.0012
 texture = SubResource("ViewportTexture_u5sy4")
 
-[node name="AreaLight3D" type="AreaLight3D" parent="Television_01_4kATNENNAUP" unique_id=753411480]
-transform = Transform3D(1, 0, 0, 0, -0.390316, 0.92068094, 0, -0.92068094, -0.390316, -0.06883712, 1.1220748, 1.5280317)
+[node name="AreaLight3D" type="AreaLight3D" parent="Monitor" unique_id=753411480]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.261, 0.044)
 light_color = Color(1, 0, 0, 1)
 light_energy = 7.195
-area_range = 0.85
-area_size = Vector2(0.5262076, 2.8783174)
+area_range = 12.667
+area_size = Vector2(0.6011759, 0.33579755)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Television_01_4kATNENNAUP" unique_id=1914911163]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 0, 0.216651, 0.033445)
+[node name="AreaLight3D2" type="AreaLight3D" parent="Monitor" unique_id=345407520]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.7437212, 0.5142181)
 light_color = Color(1, 0, 0, 1)
-light_energy = 4.077
-spot_angle = 90.0
+light_energy = 2.76
+area_size = Vector2(1.8867038, 1.9870863)
 
 [node name="GAME MANAGER" type="Node" parent="." unique_id=326428524]
 script = ExtResource("8_gee14")
@@ -116,3 +115,6 @@ offset_bottom = 64.0
 theme_override_font_sizes/font_size = 32
 text = "wins:
 "
+
+[node name="pc" parent="." unique_id=601214615 instance=ExtResource("8_0tnpc")]
+transform = Transform3D(1.0229456e-07, -1.3549324, -0.643551, 1.4999999, 1.13246855e-07, 2.257472e-15, 4.8586756e-08, -0.643551, 1.3549324, 0.3210096, -0.31174955, -1.3428942)

@@ -107,6 +107,11 @@ func _physics_process(delta: float) -> void:
 	
 	
 func start():
+	allCards["Ace of Clubs"] = 1
+	allCards["Ace of Diamonds"] = 1
+	allCards["Ace of Hearts"] = 1
+	allCards["Ace of Spades"] = 1
+	
 	standable = true
 	availableCards = allCards.keys() # reset the deck
 	$"../cheats/winner".text = ""
@@ -123,6 +128,8 @@ func start():
 
 func playerHit():
 	var card = getCard()
+	if card in ["Ace of Clubs", "Ace of Diamonds", "Ace of Hearts", "Ace of Spades"]:
+		pass
 	playerCards.append(card)
 	
 	playerTotal += allCards[card]
